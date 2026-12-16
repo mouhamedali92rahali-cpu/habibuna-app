@@ -73,6 +73,7 @@ public class HomeWidgets {
         if (t.length > 0) { long[] n = new long[]{next}; RemoteViews v = taskViews(c, now, n); next = n[0]; for (int id : t) m.updateAppWidget(id, v); }
         if (all.length > 0) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_day);
+            dayWidthDp = TextArt.widgetWidthDp(m, all, 300f);
             long[] n = new long[]{next};
             fillDay(c, v, now, n); next = n[0];
             v.setOnClickPendingIntent(R.id.hroot, openApp(c));
@@ -275,6 +276,12 @@ public class HomeWidgets {
         return "بعد " + hoursAr(h) + (m > 0 ? " و" + minsAr(m) : "");
     }
 
+    /** عرض أداة «يومك» بالـ dp (للنصوص المرسومة صورًا بخط التطبيق، TextArt) */
+    static float dayWidthDp = 300f;
+    static void setArt(Context c, RemoteViews v, int id, CharSequence text, float sp, int color, boolean bold, float wDp, int maxLines, boolean trim) {
+        v.setImageViewBitmap(id, TextArt.render(c, text, sp, color, bold, wDp, maxLines, 0.95f, trim));
+        v.setContentDescription(id, text);
+    }
     static void fillDay(Context c, RemoteViews v, long now, long[] next) {
         // التاريخ في نسختين يتبادلان بحركة من اليسار إلى اليمين
         JSONArray days = arr(c, "homeDays");
@@ -293,7 +300,7 @@ public class HomeWidgets {
         JSONArray pr = arr(c, "homePrayers");
         JSONObject p = null;
         for (int i = 0; i < pr.length(); i++) { JSONObject o = pr.optJSONObject(i); if (o != null && o.optLong("at") + NOW_WINDOW > now) { p = o; break; } }
-        if (p == null) v.setTextViewText(R.id.pline, "مواقيت الصلاة: افتح «حبيبنا» مرة");
+        if (p == null) setArt(c, v, R.id.pline, "مواقيت الصلاة: افتح «حبيبنا» مرة", 14f, 0xFF6B6650, false, dayWidthDp - 110f, 1, true);
         else {
             long at = p.optLong("at");
             String name = p.optString("name");
@@ -302,7 +309,7 @@ public class HomeWidgets {
             android.text.SpannableString sp = new android.text.SpannableString(on ? "حان الآن موعد صلاة " + name : name + " " + untilText(at - now));
             sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, on ? sp.length() : name.length(), 0);
             sp.setSpan(new android.text.style.ForegroundColorSpan(0xFF0F5C4D), 0, on ? sp.length() : name.length(), 0);
-            v.setTextViewText(R.id.pline, sp);
+            setArt(c, v, R.id.pline, sp, 14f, 0xFF6B6650, false, dayWidthDp - 110f, 1, true);
             next[0] = Math.min(next[0], on ? at + NOW_WINDOW + 1000 : at + 1000);
         }
 
@@ -323,7 +330,7 @@ public class HomeWidgets {
             else if (now < at) { fallback = "✉ مهمّتك الخفيّة في الطريق إليك اليوم ✦"; next[0] = Math.min(next[0], at + 1000); }
             else {
                 RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.widget_day_task);
-                r.setTextViewText(R.id.ttext, "✉ " + t.optString("text"));
+                setArt(c, r, R.id.ttext, "✉ " + t.optString("text"), 14f, 0xFF1D2A28, false, dayWidthDp - 130f, 3, false);
                 Intent i = new Intent(c, TaskW.class).setAction(DONE).putExtra("day", day);
                 r.setOnClickPendingIntent(R.id.tdone, PendingIntent.getBroadcast(c, 7200, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
                 // «لاحقًا» لغير مهام المناسبات (post يرسله التطبيق)
@@ -364,7 +371,7 @@ public class HomeWidgets {
     }
     static void addLine(Context c, RemoteViews v, CharSequence text) {
         RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.widget_day_line);
-        r.setTextViewText(R.id.rline, text);
+        setArt(c, r, R.id.rline, text, 14f, 0xFF1D2A28, false, dayWidthDp - 40f, 3, false);
         v.addView(R.id.hrot, r);
     }
     static void scheduleMinute(Context c, long at) {

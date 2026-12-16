@@ -99,41 +99,8 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1">
             <!-- جملة قصيرة (سطر أو سطران) أو طويلة بخط أصغر؛ كلتاهما في وسط الشريط بين الخيطين (قيس على لقطة الهاتف) -->
-            <TextView
-                android:id="@+id/wtext"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="1dp"
-                android:fontFamily="serif"
-                android:gravity="center"
-                android:lineSpacingMultiplier="0.88"
-                android:maxLines="3"
-                android:paddingLeft="4dp"
-                android:paddingRight="6dp"
-                android:text="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"
-                android:textColor="#14211F"
-                android:textDirection="rtl"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/wtextL"
-                android:layout_width="match_parent"
-                android:visibility="gone"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="1dp"
-                android:fontFamily="serif"
-                android:gravity="center"
-                android:lineSpacingMultiplier="0.88"
-                android:maxLines="3"
-                android:paddingLeft="4dp"
-                android:paddingRight="6dp"
-                android:text="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"
-                android:textColor="#14211F"
-                android:textDirection="rtl"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+            <ImageView android:id="@+id/wtext" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginTop="1dp" android:paddingLeft="4dp" android:paddingRight="6dp" android:scaleType="centerInside" />
+            <ImageView android:id="@+id/wtextL" android:layout_width="match_parent" android:visibility="gone" android:layout_height="wrap_content" android:layout_gravity="center" android:layout_marginTop="1dp" android:paddingLeft="4dp" android:paddingRight="6dp" android:scaleType="centerInside" />
             <!-- تجربة (2026-11-12، طلب المستخدم): الجملة تدخل متحرّكة من اليمين وتستقرّ، كما يتحرّك التاريخ.
                  حركة النص (marquee) لا تعمل في أدوات الشاشة الرئيسية عند أكثر الهواتف، فاستُعمل ViewFlipper بنسختين من الجملة -->
             <ViewFlipper
@@ -145,36 +112,8 @@
                 android:flipInterval="12000"
                 android:inAnimation="@anim/wslide_in"
                 android:outAnimation="@anim/wslide_out">
-                <TextView
-                    android:id="@+id/wf1"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:fontFamily="serif"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingMultiplier="0.9"
-                    android:maxLines="3"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="6dp"
-                    android:textColor="#14211F"
-                    android:textDirection="rtl"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/wf2"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:fontFamily="serif"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:lineSpacingMultiplier="0.9"
-                    android:maxLines="3"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="6dp"
-                    android:textColor="#14211F"
-                    android:textDirection="rtl"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                <ImageView android:id="@+id/wf1" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingLeft="4dp" android:paddingRight="6dp" android:scaleType="centerInside" />
+                <ImageView android:id="@+id/wf2" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingLeft="4dp" android:paddingRight="6dp" android:scaleType="centerInside" />
             </ViewFlipper>
             </FrameLayout>
 

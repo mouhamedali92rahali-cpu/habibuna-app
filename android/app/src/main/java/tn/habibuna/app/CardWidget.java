@@ -214,13 +214,20 @@ public class CardWidget extends AppWidgetProvider {
         v.setViewVisibility(R.id.wflip, moving ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.wtext, !moving && !longT ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.wtextL, !moving && longT ? View.VISIBLE : View.GONE);
-        v.setTextViewText(tv, text);
-        v.setTextViewTextSize(tv, android.util.TypedValue.COMPLEX_UNIT_SP, sz);
-        for (int f : new int[] { R.id.wf1, R.id.wf2 }) {
-            v.setTextViewText(f, text);
-            v.setTextViewTextSize(f, android.util.TypedValue.COMPLEX_UNIT_SP, sz);
+        // النص صورة بخط التطبيق (TextArt، 2026-12-16): خط الهاتف تغيّر مع تحديث HyperOS فصار رفيعًا باهتًا.
+        // عرض الجملة = عرض الأداة بلا دائرة «ﷺ» والنجمة والهوامش (تقريبًا؛ والصورة تصغر وحدها إن ضاق المكان)
+        float wDp = Math.max(140f, TextArt.widgetWidthDp(m, ids, 260f) - 112f);
+        android.graphics.Bitmap bmp = TextArt.render(ctx, text, sz, 0xFF14211F, true, wDp, 3, moving ? 0.9f : 0.88f, false);
+        if (moving) {
             float dp = ctx.getResources().getDisplayMetrics().density;
-            v.setViewPadding(f, (int) (4 * dp), (int) ((longT ? 0 : 3) * dp), (int) (6 * dp), (int) ((longT ? 12 : 0) * dp));
+            for (int f : new int[] { R.id.wf1, R.id.wf2 }) {
+                v.setImageViewBitmap(f, bmp);
+                v.setContentDescription(f, text);
+                v.setViewPadding(f, (int) (4 * dp), (int) ((longT ? 0 : 3) * dp), (int) (6 * dp), (int) ((longT ? 12 : 0) * dp));
+            }
+        } else {
+            v.setImageViewBitmap(tv, bmp);
+            v.setContentDescription(tv, text);
         }
         v.setTextViewText(R.id.wcount, count);
         v.setInt(R.id.wframe, "setColorFilter", frameColor(theme));

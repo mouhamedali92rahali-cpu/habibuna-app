@@ -37,8 +37,7 @@
         <!-- الصلاة القادمة بشكل التطبيق: «المغرب بعد 34 دقيقة» بين رسمين للنبض -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal">
             <ImageView android:layout_width="34dp" android:layout_height="12dp" android:src="@drawable/hw_pulse" />
-            <TextView android:id="@+id/pline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp"
-                android:textSize="14sp" android:textColor="#6B6650" android:maxLines="1" android:textDirection="rtl" />
+            <ImageView android:id="@+id/pline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:scaleType="centerInside" />
             <ImageView android:layout_width="34dp" android:layout_height="12dp" android:src="@drawable/hw_pulse" />
         </LinearLayout>
 
