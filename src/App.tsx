@@ -4,8 +4,8 @@ import type { CardData, Settings } from './lib/types';
 import { advance, defaultSettings, load, save, syncDeck, today, type Deck } from './lib/store';
 import { askExact, askPermission, hasPermission, cardFor, FEATURED, weekSlots, WEEK, dayNumber, PER_DAY, REMINDER, diagnose, exactAllowed, fmt, isNative, listenTaps, notifySupported, schedule, scheduleWeek, showCard, slots, TIMES, RANGES, clearTaskNote, listenTaskTaps } from './lib/notify';
 import { loadTasks, markTaskDone, taskDoneMap, dayTask, canPostpone, postponeTask, taskTime, TASK_FIXED, type Task } from './lib/tasks';
-import { hijriFix, latestApp, latestNews, loadCards, loadHijri, newer } from './lib/cards';
-import { hijriAsk, hijriToday } from './lib/hijri';
+import { hijriAll, latestApp, latestNews, loadCards, loadHijri, newer } from './lib/cards';
+import { hijriAsk, hijriShift, hijriToday } from './lib/hijri';
 import { PhoneSettings, phoneMaker, popupJson, schedulePopups, sendFormulas, sendHomeInfo, sendWidget, stripLines, type Maker } from './lib/phone';
 import { shareCard } from './lib/shareImage';
 import { countUse } from './lib/count';
@@ -714,6 +714,7 @@ export default function App() {
               </Frame>
             )}
             <PrayerSettings />
+            <HijriSettings />
             <Frame title="البطاقة على شاشتك" fold="popup" sum={!isNative ? undefined : settings.popupOn === false ? 'الإشعار وحده' : (settings.popupMode === 'bubble' ? 'فقاعة صغيرة' : 'نافذة كاملة') + (overlay === false ? ' — تحتاج إذنك' : '')}>
               {isNative ? (
                 <label className="row">
@@ -1144,21 +1145,52 @@ function PrayerSettings() {
   );
 }
 
+/** التاريخ الهجري في الإعدادات (طلب المستخدم 2026-12-16: ضغط خطأً في سؤال الشهر ولم يجد ما يصحّحه به):
+ *  «يوم قبل / يوم بعد» تنقل بداية الشهر الحالي في هاتفه وحده (hijriUser، يغلب الرسمي)، و«كما يحسبه التطبيق» يمحو ضبطه */
+function HijriSettings() {
+  type H = Record<string, Record<string, string>>;
+  const [, setTick] = useState(0);
+  useEffect(() => { const f = () => setTick((x) => x + 1); window.addEventListener('hb-prayer', f); return () => window.removeEventListener('hb-prayer', f); }, []);
+  const now = new Date();
+  const d = hijriToday(now, hijriAll());
+  if (!d.hijri) return null;
+  const user = load<H>('hijriUser', {});
+  const touched = Object.values(user).some((m) => Object.keys(m).length) || Object.values(load<H>('hijriMine', {})).some((m) => Object.keys(m).length);
+  const changed = () => window.dispatchEvent(new Event('hb-prayer'));
+  const set = (delta: number) => {
+    const r = hijriShift(now, hijriAll(), delta);
+    if (!r) return;
+    save('hijriUser', { ...user, [r.cc]: { ...(user[r.cc] ?? {}), [r.key]: r.start } }); changed();
+  };
+  const reset = () => { save('hijriUser', {}); save('hijriMine', {}); changed(); };
+  return (
+    <Frame title="التاريخ الهجري" fold="hijri" sum={d.hijri}>
+      <p className="sline">إن خالف ما أُعلن في بلدك فصحّحه هنا</p>
+      <div className="hadj">
+        <button className="ghost" onClick={() => set(-1)}>يوم قبل</button>
+        <b>{d.hijri}</b>
+        <button className="ghost" onClick={() => set(1)}>يوم بعد</button>
+      </div>
+      {touched && <button className="linkbtn" onClick={reset}>كما يحسبه التطبيق</button>}
+    </Frame>
+  );
+}
+
 function DateTicker({ onSettings, task }: { onSettings: () => void; task?: React.ReactNode }) {
   type H = Record<string, Record<string, string>>;
-  // ما اختاره صاحب الهاتف لبلده (يحلّ محلّه التصحيح الرسمي إن وصل)
+  // ما اختاره صاحب الهاتف في سؤال الشهر، والرسمي فوقه، وضبطه من الإعدادات فوق الكل (hijriAll)
   const [mine, setMine] = useState<H>(() => load<H>('hijriMine', {}));
-  const official = useRef<H>(hijriFix);
-  const merged = (m: H): H => { const r: H = { ...m }; for (const k of Object.keys(official.current)) r[k] = { ...(m[k] ?? {}), ...official.current[k] }; return r; };
   const [now, setNow] = useState(() => new Date());
   const [, setTick] = useState(0);
   const [asked, setAsked] = useState<string[]>(() => load<string[]>('hijriAsked', []));
   useEffect(() => {
-    void loadHijri().then((h) => { official.current = h; setTick((x) => x + 1); });
+    void loadHijri().then(() => setTick((x) => x + 1));
     const t = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(t);
+    const f = () => setTick((x) => x + 1);
+    window.addEventListener('hb-prayer', f);
+    return () => { clearInterval(t); window.removeEventListener('hb-prayer', f); };
   }, []);
-  const fix = merged(mine);
+  const fix = hijriAll();
   const d = hijriToday(now, fix);
   const ask = hijriAsk(now, fix);
   const showAsk = !!ask && !asked.includes(ask.id);
@@ -1166,7 +1198,7 @@ function DateTicker({ onSettings, task }: { onSettings: () => void; task?: React
   const choose = (start: string) => {
     if (!ask) return;
     const m = { ...mine, [ask.cc]: { ...(mine[ask.cc] ?? {}), [ask.key]: start } };
-    setMine(m); save('hijriMine', m); done(ask.id);
+    setMine(m); save('hijriMine', m); done(ask.id); window.dispatchEvent(new Event('hb-prayer'));
   };
   return (
     <>

@@ -78,7 +78,20 @@ export async function loadHijri(): Promise<Record<string, Record<string, string>
     const ctl = new AbortController();
     const t = window.setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(url, { cache: 'no-cache', signal: ctl.signal }).finally(() => window.clearTimeout(t));
-    if (r.ok) { file = (await r.json()) as H; save('hijriCache', file); }
+    if (r.ok) {
+      const old = JSON.stringify(load<H>('hijriCache', {}));
+      file = (await r.json()) as H; save('hijriCache', file);
+      // تصحيح جديد: تُعاد الأداة «يومك» والمهام بالتاريخ الجديد
+      if (JSON.stringify(file) !== old) window.dispatchEvent(new Event('hb-prayer'));
+    }
   } catch { /* بلا شبكة: المحفوظ */ }
   return merge(hijriFix, file);
+}
+
+/** كل تصحيحات التاريخ الهجري بترتيبها (المراجعة 2026-12-16): ما اختاره صاحب الهاتف في سؤال الشهر (hijriMine)،
+ *  ثم الرسمي من cards.json وhijri.json (كانت الأداة والمهام لا تقرأ hijri.json)، ثم ضبطه بيده من الإعدادات (hijriUser) فيغلب الكل */
+export function hijriAll(): Record<string, Record<string, string>> {
+  type H = Record<string, Record<string, string>>;
+  const merge = (a: H, b: H): H => { const r: H = { ...a }; for (const k of Object.keys(b)) r[k] = { ...(a[k] ?? {}), ...b[k] }; return r; };
+  return merge(merge(load<H>('hijriMine', {}), merge(hijriFix, load<H>('hijriCache', {}))), load<H>('hijriUser', {}));
 }

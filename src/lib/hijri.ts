@@ -173,4 +173,23 @@ export function hijriAsk(now = new Date(), over: Overrides = {}): { id: string; 
   return options.length > 1 ? { id: `${pl.cc}-${key}`, cc: pl.cc, key, calc: iso(base), options } : null;
 }
 
+/** ضبط التاريخ الهجري بيد صاحب الهاتف (الإعدادات): بداية الشهر الحالي بعد تقديمه أو تأخيره delta يومًا
+ *  (delta = +1: يصير اليوم الهجري أكبر بيوم). يعيد null إن خرج اليوم عن 1–30. */
+export function hijriShift(now: Date, over: Overrides, delta: number): { cc: string; key: string; start: string } | null {
+  const pl = place();
+  if (!pl.cc) return null;
+  const today = dayOf(now);
+  const months = monthsFor(today, pl, over[pl.cc] ?? {});
+  const i = months.map((s) => s.hi <= today).lastIndexOf(true);
+  if (i < 0) return null;
+  const cur = months[i], next = months[i + 1], prev = months[i - 1];
+  const key = (m: Month) => `${m.y}-${m.m}`;
+  const day = today - (cur.hi - delta) + 1;
+  if (day >= 1 && day <= 30) return { cc: pl.cc, key: key(cur), start: iso(cur.hi - delta) };
+  // يوم الانتقال (طلب المستخدم 2026-12-16: ضغط «30 جمادى» وكان «1 رجب»): الضبط يقع على حدّ الشهرين
+  if (delta > 0 && next && today - cur.hi + 1 >= 29) return { cc: pl.cc, key: key(next), start: iso(today) }; // يبدأ الشهر التالي اليوم
+  if (delta < 0 && prev && today - prev.hi + 1 <= 30) return { cc: pl.cc, key: key(cur), start: iso(today + 1) }; // اليوم آخر الشهر الماضي
+  return null;
+}
+
 export const _test = { compute, iso, ZONES, hijriAsk };

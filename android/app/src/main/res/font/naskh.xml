@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خط أدوات الشاشة الرئيسية (2026-12-16): كانت بخط الهاتف "serif" فتغيّر شكلها مع تحديث HyperOS وصار رفيعًا باهتًا؛
+     صار الخط في التطبيق نفسه (Noto Naskh Arabic، رخصة OFL)، فلا يتأثّر بتحديثات الهاتف. textStyle="bold" يأخذ 700، وغيره 600 -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/naskh_semibold" />
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/naskh_bold" />
+</font-family>

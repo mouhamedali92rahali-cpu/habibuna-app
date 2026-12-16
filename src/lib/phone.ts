@@ -3,7 +3,7 @@ import { registerPlugin } from '@capacitor/core';
 import { isNative, dayNumber, type WeekSlot } from './notify';
 import type { CardData } from './types';
 import { WIDGET_LINES } from './widgetLines';
-import { widgetLines, hijriFix } from './cards';
+import { widgetLines, hijriAll } from './cards';
 import { stripPlan, type Lines } from './strip';
 import { loadSel, loadAdj, dayTimes, PRAYERS, PNAME, hhmm } from './prayer';
 import { hijriToday } from './hijri';
@@ -12,7 +12,6 @@ import { sunanFor } from './sunan';
 import { kunFor } from './kunLines';
 import { ahlFor } from './ahlLines';
 import type { Settings } from './types';
-import { load } from './store';
 
 interface PhoneSettingsPlugin {
   info(): Promise<{ manufacturer: string; brand: string }>;
@@ -109,10 +108,7 @@ export function stripLines(): Lines {
 
 /** تصحيحات التاريخ الهجري: الرسمية تغلب ما اختاره صاحب الهاتف */
 export function hijriNow(): Record<string, Record<string, string>> {
-  const m = load<Record<string, Record<string, string>>>('hijriMine', {});
-  const r = { ...m };
-  for (const k of Object.keys(hijriFix)) r[k] = { ...(m[k] ?? {}), ...hijriFix[k] };
-  return r;
+  return hijriAll();
 }
 
 /** أدوات الشاشة الرئيسية الثلاث (تجربة للمستخدم وحده، 2026-11-18): التاريخ، والصلاة القادمة، والمهمة الخفيّة.

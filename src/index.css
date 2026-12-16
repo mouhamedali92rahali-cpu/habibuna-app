@@ -562,3 +562,7 @@ main.withfab{padding-bottom:calc(96px + var(--sb))}
 
 /* لوحة التاريخ والصلاة: بلا أثر في التصميم الأصلي، ولوحة بيضاء في «الأزرق الهادئ» */
 .dayhead{display:contents}
+/* ضبط التاريخ الهجري في الإعدادات (2026-12-16) */
+.hadj{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.hadj b{font-family:var(--font-title);font-size:1.15rem;text-align:center;flex:1}
+.hadj .ghost{padding:8px 12px;font-size:.9rem}

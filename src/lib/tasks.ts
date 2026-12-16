@@ -1,7 +1,7 @@
 import type { Settings } from './types';
 import { load, save } from './store';
 import { slots } from './notify';
-import { hijriFix } from './cards';
+import { hijriAll } from './cards';
 import { hijriDM } from './sunan';
 
 /**
@@ -64,7 +64,7 @@ export function taskFor(tasks: Task[], day: number): Task {
   const of = (w: string) => tasks.filter((t) => t.when === w);
   const rot = (l: Task[], i: number) => l[((i % l.length) + l.length) % l.length];
   const d = dateOfDay(day);
-  const h = hijriDM(d, hijriFix);
+  const h = hijriDM(d, hijriAll());
   if (h && ((h.m === 10 && h.d === 1) || (h.m === 12 && h.d === 10)) && of('eid').length) return of('eid')[0];
   if (h?.m === 9 && day % 3 === 0) { const l = h.d >= 21 ? [...of('ramadan'), ...of('last10')] : of('ramadan'); if (l.length) return rot(l, Math.floor(day / 3)); }
   if (day % 7 === 1 && of('fri').length) return rot(of('fri'), Math.floor(day / 7));
