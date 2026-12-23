@@ -310,7 +310,7 @@ export async function scheduleWeek(s: Settings, pool: CardData[], tasks: Task[] 
       if (at.getTime() < Date.now() + 60_000 || done[day]) continue;
       const t = dayTask(tasks, day);
       if (!t) continue;
-      list.push({ id: TASK_ID + d, title: '✉ مهمّتك الخفيّة اليوم', body: t.text, largeBody: t.text, summaryText: 'بينك وبين الله', channelId: TASK_CHANNEL, smallIcon: 'ic_stat_task', iconColor: '#B8892E', actionTypeId: 'TASK', extra: { task: t.id, day }, isExactNotification: exact, schedule: { at, allowWhileIdle: true } });
+      list.push({ id: TASK_ID + d, title: '✉ مهمّتك الخفيّة اليوم', body: t.text, largeBody: t.text, summaryText: 'بينك وبين الله', channelId: TASK_CHANNEL, smallIcon: 'ic_stat_task', iconColor: '#B8892E', extra: { task: t.id, day }, isExactNotification: exact, schedule: { at, allowWhileIdle: true } });
     }
   }
   const keep = new Date(); keep.setDate(keep.getDate() + WEEK - 2); keep.setHours(12, 30, 0, 0);
@@ -344,7 +344,7 @@ export async function testTaskNote(t: { id: string; text: string }): Promise<voi
   if (!isNative) return;
   await ensureTaskChannel();
   const exact = await exactAllowed().catch(() => false);
-  await LocalNotifications.schedule({ notifications: [{ id: TASK_TEST_ID, title: '✉ مهمّتك الخفيّة اليوم', body: t.text, largeBody: t.text, summaryText: 'بينك وبين الله', channelId: TASK_CHANNEL, smallIcon: 'ic_stat_task', iconColor: '#B8892E', actionTypeId: 'TASK', extra: { task: t.id, day: dayNumber(new Date()) }, isExactNotification: exact, schedule: { at: new Date(Date.now() + 60_000), allowWhileIdle: true } }] });
+  await LocalNotifications.schedule({ notifications: [{ id: TASK_TEST_ID, title: '✉ مهمّتك الخفيّة اليوم', body: t.text, largeBody: t.text, summaryText: 'بينك وبين الله', channelId: TASK_CHANNEL, smallIcon: 'ic_stat_task', iconColor: '#B8892E', extra: { task: t.id, day: dayNumber(new Date()) }, isExactNotification: exact, schedule: { at: new Date(Date.now() + 60_000), allowWhileIdle: true } }] });
 }
 let taskTapped: { day: number; done: boolean } | null = null;
 let onTaskTap: ((day: number, done: boolean) => void) | null = null;

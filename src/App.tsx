@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { CardData, Settings } from './lib/types';
 import { advance, defaultSettings, load, save, syncDeck, today, type Deck } from './lib/store';
 import { askExact, askPermission, hasPermission, cardFor, FEATURED, weekSlots, WEEK, dayNumber, PER_DAY, REMINDER, diagnose, exactAllowed, fmt, isNative, listenTaps, notifySupported, schedule, scheduleWeek, showCard, slots, TIMES, RANGES, clearTaskNote, listenTaskTaps } from './lib/notify';
-import { loadTasks, markTaskDone, taskDoneMap, dayTask, canPostpone, postponeTask, taskTime, TASK_FIXED, type Task } from './lib/tasks';
+import { loadTasks, markTaskDone, taskDoneMap, dayTask, postponeTask, taskTime, TASK_FIXED, type Task } from './lib/tasks';
 import { hijriAll, latestApp, latestNews, loadCards, loadHijri, newer } from './lib/cards';
 import { hijriAsk, hijriShift, hijriToday } from './lib/hijri';
 import { PhoneSettings, phoneMaker, popupJson, schedulePopups, sendFormulas, sendHomeInfo, sendWidget, stripLines, type Maker } from './lib/phone';
@@ -332,13 +332,6 @@ export default function App() {
     say('عَلِمها الله، وكفى ✦', 3500);
   }, [tasks, say]);
   // «لاحقًا»: تعود المهمة بعد ثلاثة أيام، ولا مهمة اليوم (قرار المستخدم 2026-11-19)
-  const laterTask = useCallback((day: number) => {
-    const n = new Date();
-    if (!postponeTask(tasks, day, n.getHours() * 60 + n.getMinutes())) return;
-    setPostRev((r) => r + 1);
-    void clearTaskNote().catch(() => {});
-    say('تعود إليك بعد ثلاثة أيام إن شاء الله ✦', 3500);
-  }, [tasks, say]);
   useEffect(() => {
     if (!tasks.length) return;
     return listenTaskTaps((day, done) => { setTab('feed'); setOpen(null); setTaskForce(true); if (done) doTask(day); else void clearTaskNote().catch(() => {}); });
@@ -549,16 +542,12 @@ export default function App() {
       <main onScroll={tab === 'feed' ? onMainScroll : undefined} className={tab === 'feed' && pool.length > 0 ? 'withfab' : undefined}>
         {tab === 'feed' && (
           <section className="page feed">
-            {/* المهمة وسنن الأيام وتذكير الوقت في مكان واحد يتبادلونه (قرار المستخدم 2026-11-16/17)؛ وبعد «فعلتُها» تختفي المهمة */}
+            {/* المهمة وسنن الأيام وتذكير الوقت في مكان واحد يتبادلونه (قرار المستخدم 2026-11-16/17)؛ المهمة تذكير بلا أزرار (قرار المستخدم 2026-12-23) */}
             <div className="dayhead">
             <DateTicker onSettings={() => setTab('settings')} task={taskVisible && todayTask && !taskDone[dayNo] ? (
                 <div className="task">
                   <div className="tbody">
                     <span>✉ {todayTask.text}</span>
-                  </div>
-                  <div className="tbtns">
-                    <button className="tcirc ok" onClick={() => doTask(dayNo)} aria-label="فعلتُها"><i>✓</i><small>فعلتُها</small></button>
-                    {canPostpone(todayTask) && <button className="tcirc later" onClick={() => laterTask(dayNo)} aria-label="لاحقًا"><i>↻</i><small>لاحقًا</small></button>}
                   </div>
                 </div>
             ) : null} />

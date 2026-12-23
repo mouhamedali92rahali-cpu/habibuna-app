@@ -258,9 +258,6 @@ public class HomeWidgets {
             next[0] = Math.min(next[0], at + 1000);
         } else {
             v.setTextViewText(R.id.ttext, "✉ " + cur.optString("text"));
-            v.setViewVisibility(R.id.tdone, View.VISIBLE);
-            Intent i = new Intent(c, TaskW.class).setAction(DONE).putExtra("day", day);
-            v.setOnClickPendingIntent(R.id.tdone, PendingIntent.getBroadcast(c, 7200, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
     }
 
@@ -330,14 +327,10 @@ public class HomeWidgets {
             else if (now < at) { fallback = "✉ مهمّتك الخفيّة في الطريق إليك اليوم ✦"; next[0] = Math.min(next[0], at + 1000); }
             else {
                 RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.widget_day_task);
-                setArt(c, r, R.id.ttext, "✉ " + t.optString("text"), 14f, 0xFF1D2A28, false, dayWidthDp - 130f, 3, false);
-                Intent i = new Intent(c, TaskW.class).setAction(DONE).putExtra("day", day);
-                r.setOnClickPendingIntent(R.id.tdone, PendingIntent.getBroadcast(c, 7200, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                // «لاحقًا» لغير مهام المناسبات (post يرسله التطبيق)
-                if (t.optBoolean("post")) {
-                    Intent l = new Intent(c, TaskW.class).setAction(LATER).putExtra("day", day);
-                    r.setOnClickPendingIntent(R.id.tlater, PendingIntent.getBroadcast(c, 7202, l, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                } else r.setViewVisibility(R.id.tlater, View.GONE);
+                setArt(c, r, R.id.ttext, "✉ " + t.optString("text"), 14f, 0xFF1D2A28, false, dayWidthDp - 40f, 3, false);
+                // المهمة تذكير بلا أزرار (قرار المستخدم 2026-12-23)
+                r.setViewVisibility(R.id.tdone, View.GONE);
+                r.setViewVisibility(R.id.tlater, View.GONE);
                 v.addView(R.id.hrot, r); n++;
             }
         }
