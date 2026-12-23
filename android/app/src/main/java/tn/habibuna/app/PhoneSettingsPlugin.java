@@ -151,6 +151,20 @@ public class PhoneSettingsPlugin extends Plugin {
         call.resolve();
     }
 
+    /** الصلاة على النبي ﷺ بالصوت: الإعداد يُحفظ أصليًّا ويُجدول المنبّه القادم */
+    @PluginMethod
+    public void setSalawat(PluginCall call) {
+        SalawatAudio.save(getContext(), Boolean.TRUE.equals(call.getBoolean("on", false)), call.getInt("every", 60), call.getInt("voice", 1), call.getInt("from", 480), call.getInt("to", 1320));
+        call.resolve();
+    }
+
+    /** «استمع»: تشغيل الصيغة الآن من الإعدادات (بلا شروط الصامت) */
+    @PluginMethod
+    public void playSalawat(PluginCall call) {
+        SalawatAudio.play(getContext(), call.getInt("voice", 1), null);
+        call.resolve();
+    }
+
     /** صيغ الصلاة القصيرة لزرّ الشاشة الرئيسية (صيغة لكل يوم) */
     @PluginMethod
     public void setFormulas(PluginCall call) {

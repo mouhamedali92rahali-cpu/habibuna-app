@@ -232,6 +232,7 @@ export default function App() {
   useEffect(() => { save('settings', settings); }, [settings]);
   useEffect(() => { document.documentElement.style.setProperty('--fz', String(settings.fontScale ?? 1)); }, [settings.fontScale]);
   // طريقة ظهور البطاقة تُحفظ أصليًّا أيضًا، لأن الموعد يقرؤها في أندرويد والتطبيق مغلق
+  useEffect(() => { if (isNative) void PhoneSettings.setSalawat({ on: !!settings.salawatOn, every: settings.salawatEvery ?? 60, voice: settings.salawatVoice ?? 1, from: settings.salawatFrom ?? 480, to: settings.salawatTo ?? 1320 }).catch(() => {}); }, [settings.salawatOn, settings.salawatEvery, settings.salawatVoice, settings.salawatFrom, settings.salawatTo]);
   useEffect(() => { if (isNative) void PhoneSettings.setPopupMode({ mode: settings.popupMode ?? 'full' }).catch(() => {}); }, [settings.popupMode]);
   // العدّاد المجهول: عند الفتح وعند العودة للتطبيق (مرة في اليوم على الأكثر)
   useEffect(() => {
@@ -780,6 +781,35 @@ export default function App() {
                 </div>
               )}
             </Frame>
+            {isNative && (
+              <Frame title="الصلاة على النبي ﷺ بالصوت" fold="salawat" sum={settings.salawatOn ? `${EVERY.find((e) => e[0] === (settings.salawatEvery ?? 60))?.[1] ?? 'كل ساعة'}، من ${fmt(settings.salawatFrom ?? 480)} إلى ${fmt(settings.salawatTo ?? 1320)}` : 'مطفأة'}>
+                <label className="row">
+                  <span><b>تسمع الصلاة على النبي ﷺ من حين لآخر</b><small>صوت قصير لتصلّي عليه معه؛ لا يُسمع والهاتف صامت أو على الاهتزاز، ولا أثناء مكالمة</small></span>
+                  <input type="checkbox" checked={!!settings.salawatOn} onChange={(e) => setSettings({ ...settings, salawatOn: e.target.checked })} />
+                </label>
+                {settings.salawatOn && (
+                  <>
+                    <p className="muted small">كم مرة؟</p>
+                    <div className="chips3">
+                      {EVERY.map(([m, t]) => <button key={m} className={(settings.salawatEvery ?? 60) === m ? 'on' : ''} onClick={() => setSettings({ ...settings, salawatEvery: m })}>{t}</button>)}
+                    </div>
+                    <TimeRow label="من الساعة" m={settings.salawatFrom ?? 480} min={5 * 60} max={(settings.salawatTo ?? 1320) - 60} onChange={(m) => setSettings({ ...settings, salawatFrom: m })} />
+                    <TimeRow label="إلى الساعة" m={settings.salawatTo ?? 1320} min={(settings.salawatFrom ?? 480) + 60} max={23 * 60 + 45} onChange={(m) => setSettings({ ...settings, salawatTo: m })} />
+                    <p className="muted small">الصيغة</p>
+                    <div className="pmode" role="radiogroup" aria-label="الصيغة">
+                      {VOICES.map((v, k) => (
+                        <label key={k} className={'pm' + ((settings.salawatVoice ?? 1) === k + 1 ? ' on' : '')}>
+                          <input type="radio" name="svoice" checked={(settings.salawatVoice ?? 1) === k + 1} onChange={() => setSettings({ ...settings, salawatVoice: k + 1 })} />
+                          <span><b>{v}</b></span>
+                          <button className="ghost small" onClick={(e) => { e.preventDefault(); void PhoneSettings.playSalawat({ voice: k + 1 }).catch(() => {}); }}>استمع</button>
+                        </label>
+                      ))}
+                    </div>
+                    <p className="muted small">الصوت بمستوى صوت الإشعارات في هاتفك.</p>
+                  </>
+                )}
+              </Frame>
+            )}
             {isNative && widget && firstRun && (
               <Frame title="زرّ الصلاة على شاشتك الرئيسية" fold="widget" sum={widget.placed && !widget.hidden ? 'موضوع على شاشتك ✓' : 'غير موضوع'}>
                 <p className="muted small">اضغطه كلما صلّيت على النبي ﷺ، ومعه آية أو حديث يتبدّل ثلاث مرات في اليوم.</p>
@@ -950,6 +980,10 @@ function HuaweiSteps() {
 }
 
 /** سطر وقت بزرّين −/+ بخطوة ربع ساعة داخل مجاله (أوضح من منتقي الوقت في الهاتف) */
+/** الصلاة على النبي ﷺ بالصوت: التكرار والصيغ (ملف res/raw/salawat_N لكل صيغة) */
+const EVERY: [number, string][] = [[30, 'كل نصف ساعة'], [60, 'كل ساعة'], [120, 'كل ساعتين']];
+const VOICES = ['اللهم صلِّ وسلِّم على نبيّنا محمد', 'اللهم صلِّ على محمد وعلى آل محمد', 'اللهم صلِّ وسلِّم وبارك على سيدنا محمد'];
+
 function TimeRow({ label, m, min, max, onChange }: { label: string; m: number; min: number; max: number; onChange: (m: number) => void }) {
   const step = (d: number) => onChange(Math.min(max, Math.max(min, Math.round((m + d) / 15) * 15)));
   return (

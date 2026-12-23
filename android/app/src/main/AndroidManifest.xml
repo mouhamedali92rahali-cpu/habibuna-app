@@ -48,6 +48,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- الصلاة على النبي ﷺ بالصوت: منبّه يتجدّد بعد كل تنبيه -->
+        <receiver android:name=".SalawatAudio" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- لمس «ﷺ» في أداة الشاشة الرئيسية: نافذة شفافة لحظية للاهتزاز (تجربة) -->
         <activity
             android:name=".PrayTapActivity"

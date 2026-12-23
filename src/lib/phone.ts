@@ -42,6 +42,8 @@ interface PhoneSettingsPlugin {
   takeTaskDone(): Promise<{ days: string }>;
   takeTaskPost(): Promise<{ ops: string }>;
   setLockDay(o: { on: boolean }): Promise<void>;
+  setSalawat(o: { on: boolean; every: number; voice: number; from: number; to: number }): Promise<void>;
+  playSalawat(o: { voice: number }): Promise<void>;
 }
 export const PhoneSettings = registerPlugin<PhoneSettingsPlugin>('PhoneSettings');
 

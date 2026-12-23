@@ -566,3 +566,9 @@ main.withfab{padding-bottom:calc(96px + var(--sb))}
 .hadj{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .hadj b{font-family:var(--font-title);font-size:1.15rem;text-align:center;flex:1}
 .hadj .ghost{padding:8px 12px;font-size:.9rem}
+/* الصلاة على النبي ﷺ بالصوت: أزرار التكرار، و«استمع» بجانب كل صيغة */
+.chips3{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.chips3 button{flex:1;min-width:84px;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+.chips3 button.on{border-color:#c9a24b;background:color-mix(in srgb, #c9a24b 14%, transparent);font-weight:700}
+.pmode .pm span{flex:1}
+.pmode .pm .ghost.small{padding:4px 10px;font-size:.8rem;align-self:center;white-space:nowrap}
