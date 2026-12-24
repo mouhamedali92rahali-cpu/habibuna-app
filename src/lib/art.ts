@@ -8,7 +8,7 @@ type Entry = { art: string; caption: string };
 interface ArtFile { version: number; cards: Record<string, Entry>; maps?: Record<string, Entry>; }
 interface Loaded { arts: Record<string, Art>; maps: Record<string, Art>; }
 
-const BASE = 'https://mouhamedali92rahali-cpu.github.io/habibuna-app/';
+const BASE = 'https://habibuna-app.github.io/';
 const get = async (url: string, ms: number): Promise<ArtFile> => {
   const ctl = new AbortController();
   const t = window.setTimeout(() => ctl.abort(), ms);

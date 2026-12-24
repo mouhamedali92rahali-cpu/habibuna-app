@@ -567,7 +567,7 @@ export default function App() {
                 )}
                 <p>تنفتح صفحة التحميل: اضغط فيها «تحميل التطبيق»، ثم افتح الملف واضغط <Sys k="update" />. تبقى مفضلتك وإعداداتك كما هي.</p>
                 <div className="btns">
-                  <a className="primary" href="https://mouhamedali92rahali-cpu.github.io/habibuna-app/download.html" target="_blank" rel="noopener">تحميل التحديث</a>
+                  <a className="primary" href="https://habibuna-app.github.io/download.html" target="_blank" rel="noopener">تحميل التحديث</a>
                   <button className="linkbtn" onClick={() => { setUpdLater(dayNo); save('updateLater', dayNo); }}>لاحقًا</button>
                 </div>
               </div>

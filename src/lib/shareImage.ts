@@ -64,7 +64,7 @@ export async function cardToBlob(card: CardData, art?: Art): Promise<Blob | null
   ctx.fillStyle = frame; ctx.font = '400 32px "Noto Naskh Arabic", serif';
   ctx.fillText(card.qalu ? '— ' + card.title : 'المصدر: ' + card.source, W / 2, H - 250);
   ctx.fillStyle = gold; ctx.font = '700 40px Amiri, serif'; ctx.fillText('حبيبنا', W / 2, H - 170);
-  ctx.fillStyle = frame; ctx.font = '400 26px "Noto Naskh Arabic", serif'; ctx.fillText('mouhamedali92rahali-cpu.github.io/habibuna-app', W / 2, H - 125);
+  ctx.fillStyle = frame; ctx.font = '400 26px "Noto Naskh Arabic", serif'; ctx.fillText('habibuna-app.github.io', W / 2, H - 125);
   return new Promise((res) => c.toBlob((b) => res(b), 'image/png'));
 }
 
@@ -72,7 +72,7 @@ const toBase64 = (b: Blob) => new Promise<string>((res, rej) => { const r = new 
 
 export async function shareCard(card: CardData, art?: Art) {
   // رابط صفحة التحميل في آخر النص المشارَك (اقتراح وافق عليه المستخدم): كل مشاركة دعوة للتطبيق
-  const text = `${card.text}\n\n— ${card.qalu ? card.title + '، ' : ''}${card.source}\n\nحمّل تطبيق «حبيبنا»: https://mouhamedali92rahali-cpu.github.io/habibuna-app/download.html`;
+  const text = `${card.text}\n\n— ${card.qalu ? card.title + '، ' : ''}${card.source}\n\nحمّل تطبيق «حبيبنا»: https://habibuna-app.github.io/download.html`;
   const blob = await cardToBlob(card, art);
   // تطبيق الهاتف: قائمة المشاركة في أندرويد (الصورة والنص معًا)
   if (isNative && blob) {

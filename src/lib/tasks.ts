@@ -14,7 +14,7 @@ import { hijriDM } from './sunan';
 export interface Task { id: string; text: string; when?: string; }
 interface TasksFile { version: number; tasks: Task[]; }
 
-const REMOTE = (import.meta.env.VITE_CARDS_URL ?? 'https://mouhamedali92rahali-cpu.github.io/habibuna-app/cards.json').replace(/cards\.json$/, 'tasks.json');
+const REMOTE = (import.meta.env.VITE_CARDS_URL ?? 'https://habibuna-app.github.io/cards.json').replace(/cards\.json$/, 'tasks.json');
 
 async function get(url: string, ms: number): Promise<TasksFile> {
   const ctl = new AbortController();

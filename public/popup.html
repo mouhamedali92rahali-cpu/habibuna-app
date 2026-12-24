@@ -212,7 +212,7 @@ body{font-family:Tajawal,system-ui,sans-serif;color:var(--ink);overflow:hidden;
   if (c.id && window.fetch) {
     var ctl = window.AbortController ? new AbortController() : null;
     if (ctl) setTimeout(function () { ctl.abort(); }, 5000);
-    fetch('https://mouhamedali92rahali-cpu.github.io/habibuna-app/cards.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    fetch('https://habibuna-app.github.io/cards.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var n = (j.cards || []).filter(function (x) { return x.id === c.id; })[0];

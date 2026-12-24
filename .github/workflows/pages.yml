@@ -1,5 +1,5 @@
 # ينشر نسخة الويب على GitHub Pages مع كل تحديث على main
-# الرابط: https://mouhamedali92rahali-cpu.github.io/habibuna-app/
+# الرابط القديم: https://mouhamedali92rahali-cpu.github.io/habibuna-app/ (يبقى للنسخ المثبّتة قبل 3.49)؛ والجديد habibuna-app.github.io يبنيه مستودع المنظّمة كل 20 دقيقة
 # تعديل public/cards.json وحده يكفي لنشر البطاقات الجديدة (دقيقة تقريبًا)، وتصل لتطبيق الهاتف أيضًا.
 name: Web (GitHub Pages)
 

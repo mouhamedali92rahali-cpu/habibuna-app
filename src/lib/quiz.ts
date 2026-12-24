@@ -6,7 +6,7 @@ import { load, save } from './store';
 export interface Question { card: string; q: string; a: string; w: string[]; pic?: boolean; }
 interface QuizFile { version: number; questions: Question[]; pics?: Question[]; picSafe?: string[]; }
 
-const REMOTE = 'https://mouhamedali92rahali-cpu.github.io/habibuna-app/quiz.json';
+const REMOTE = 'https://habibuna-app.github.io/quiz.json';
 const get = async (url: string, ms: number): Promise<QuizFile> => {
   const ctl = new AbortController();
   const t = window.setTimeout(() => ctl.abort(), ms);

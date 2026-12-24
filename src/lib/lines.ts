@@ -8,7 +8,7 @@ import { setAhl, type Line } from './ahlLines';
  * يولّده scripts/build-lines.py من data/sunnah/batch1.json وdata/ahl/batch1.json.
  */
 interface LinesFile { version: number; kun: string[]; ahl: Line[]; sahb: Line[] }
-const REMOTE = (import.meta.env.VITE_CARDS_URL ?? 'https://mouhamedali92rahali-cpu.github.io/habibuna-app/cards.json').replace(/cards\.json$/, 'lines.json');
+const REMOTE = (import.meta.env.VITE_CARDS_URL ?? 'https://habibuna-app.github.io/cards.json').replace(/cards\.json$/, 'lines.json');
 
 async function get(url: string, ms: number): Promise<LinesFile> {
   const ctl = new AbortController();

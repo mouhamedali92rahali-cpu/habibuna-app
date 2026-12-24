@@ -16,7 +16,7 @@ export let latestNews: string[] = [];
 export const newer = (a: string, b: string) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); } return false; };
 
 /** نسخة البطاقات المنشورة على الويب؛ منها تصل البطاقات الجديدة إلى تطبيق الهاتف دون تحديثه */
-const REMOTE = import.meta.env.VITE_CARDS_URL ?? 'https://mouhamedali92rahali-cpu.github.io/habibuna-app/cards.json';
+const REMOTE = import.meta.env.VITE_CARDS_URL ?? 'https://habibuna-app.github.io/cards.json';
 
 const get = async (url: string, ms: number): Promise<CardsFile> => {
   const ctl = new AbortController();
